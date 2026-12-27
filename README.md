@@ -54,6 +54,8 @@ There is also a slow mode for when you need the internet for something else, a s
 
 ## Install
 
+![The installer](docs/setup.png)
+
 1. Download `Photon.Setup.exe` from the [latest release](https://github.com/meruin/Photon/releases/latest) and run it. It needs 64-bit Windows 10 or 11 and no administrator rights.
 2. Windows may show "Windows protected your PC", because the installer isn't signed. Choose **More info**, then **Run anyway**.
 3. If the Windows Firewall asks about qBittorrent, that is the download engine inside Photon. Allow it on private networks for the best speed.

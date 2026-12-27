@@ -21,9 +21,9 @@ $lib = (Get-ChildItem "$WebView\lib" -Directory | Where-Object Name -like 'net4*
 Copy-Item "$lib\Microsoft.Web.WebView2.Core.dll", "$lib\Microsoft.Web.WebView2.WinForms.dll", "$WebView\runtimes\win-x64\native\WebView2Loader.dll" $stage -Force
 $common = '/nologo', '/optimize+', '/platform:x64', '/target:winexe', '/codepage:65001', "/win32icon:$Out\photon.ico", "/win32manifest:$src\app.manifest", '/r:System.dll,System.Core.dll,System.Drawing.dll,System.Windows.Forms.dll,Microsoft.CSharp.dll'
 & $csc $common "/r:$stage\Microsoft.Web.WebView2.Core.dll" "/r:$stage\Microsoft.Web.WebView2.WinForms.dll" '/r:System.Web.Extensions.dll' "/out:$stage\Photon.exe" "$src\Program.cs" "$src\Engine.cs"; if ($LASTEXITCODE) { throw 'Photon.exe did not compile' }
-& $csc $common '/r:System.IO.Compression.dll,System.IO.Compression.FileSystem.dll' "/out:$stage\Uninstall.exe" "$src\Setup.cs"; if ($LASTEXITCODE) { throw 'Uninstall.exe did not compile' }
+& $csc $common '/r:System.IO.Compression.dll,System.IO.Compression.FileSystem.dll' "/out:$stage\Uninstall.exe" "$src\Setup.cs" "$src\SetupWindow.cs" "$src\Look.cs"; if ($LASTEXITCODE) { throw 'Uninstall.exe did not compile' }
 Copy-Item "$PSScriptRoot\ui\*" "$stage\ui" -Recurse -Force; Copy-Item "$PSScriptRoot\licenses" $stage -Recurse -Force; Copy-Item "$Engine\qbittorrent.exe", "$Engine\qt.conf" "$stage\engine" -Force -ErrorAction SilentlyContinue
 if (-not (Test-Path "$stage\engine\qbittorrent.exe")) { 'Compiled. The engine is missing, so no installer was made.'; return }
 $zip = "$Out\payload.zip"; if (Test-Path $zip) { Remove-Item -LiteralPath $zip }; [IO.Compression.ZipFile]::CreateFromDirectory($stage, $zip)
-& $csc $common '/r:System.IO.Compression.dll,System.IO.Compression.FileSystem.dll' "/resource:$zip,payload.zip" "/out:$Out\Photon Setup.exe" "$src\Setup.cs"; if ($LASTEXITCODE) { throw 'The installer did not compile' }
+& $csc $common '/r:System.IO.Compression.dll,System.IO.Compression.FileSystem.dll' "/resource:$zip,payload.zip" "/out:$Out\Photon Setup.exe" "$src\Setup.cs" "$src\SetupWindow.cs" "$src\Look.cs"; if ($LASTEXITCODE) { throw 'The installer did not compile' }
 "Built $Out\Photon Setup.exe, $([math]::Round((Get-Item "$Out\Photon Setup.exe").Length / 1MB)) MB"
