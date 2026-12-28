@@ -2,9 +2,9 @@
 
 Photon is a calmer window for [qBittorrent](https://www.qbittorrent.org) on Windows. It has a frosted glass look, plain words instead of tables, and everything about a download one click away. The downloading itself is done by the original, unchanged qBittorrent 5.3.2.
 
-**[Download for Windows](https://github.com/meruin/Photon/releases/latest)** · [Watch the 45 second tour](docs/photon-tour.mp4)
+**[Download for Windows](https://github.com/meruin/Photon/releases/latest)**
 
-[![Tour video](docs/tour-poster.png)](docs/photon-tour.mp4)
+https://github.com/user-attachments/assets/13d218e0-bc1e-419a-b195-17591f326e2b
 
 ## Compared with qBittorrent
 
